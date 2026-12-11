@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskManager - Todo List</title>
+
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        /* Main Container */
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Todo Card */
+        .todo-card {
+            width: 100%;
+            max-width: 480px;
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            background: #ffffff;
+        }
+
+        /* Card Header */
+        .todo-header {
+            background: #ffffff;
+            padding: 35px 30px 20px;
+            text-align: center;
+            border-bottom: none;
+        }
+
+        .todo-icon {
+            width: 65px;
+            height: 65px;
+            background: #eef0ff;
+            color: #5b5ce2;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin: 0 auto 18px;
+        }
+
+        .todo-header h3 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #252b42;
+            margin-bottom: 8px;
+        }
+
+        .todo-header p {
+            font-size: 13px;
+            color: #9298a8;
+            margin-bottom: 0;
+        }
+
+        /* Card Body */
+        .todo-body {
+            padding: 25px 35px 35px;
+            background: #ffffff;
+        }
+
+        .task-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #454b60;
+            margin-bottom: 10px;
+        }
+
+        .task-input {
+            height: 52px;
+            border: 1px solid #e1e5ef;
+            border-radius: 9px;
+            padding: 12px 16px;
+            font-size: 14px;
+            box-shadow: none !important;
+            transition: 0.3s;
+        }
+
+        .task-input:focus {
+            border-color: #667eea;
+        }
+
+        .task-input::placeholder {
+            color: #adb3c2;
+        }
+
+        /* Add Task Button */
+        .add-btn {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(102, 126, 234, 0.3);
+            color: white;
+        }
+
+        .add-btn i {
+            margin-right: 8px;
+        }
+
+        /* Show Tasks Button */
+        .show-tasks-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-top: 15px;
+            padding: 13px;
+            border: 1px solid #667eea;
+            border-radius: 9px;
+            color: #5b5ce2;
+            background: #f4f5ff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none !important;
+            transition: 0.3s ease;
+        }
+
+        .show-tasks-btn i {
+            margin-right: 8px;
+        }
+
+        .show-tasks-btn:hover {
+            background: #667eea;
+            color: #ffffff;
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Card Footer */
+        .todo-footer {
+            background: #f8f9fd;
+            padding: 15px;
+            text-align: center;
+            border-top: 1px solid #f0f1f5;
+        }
+
+        .todo-footer p {
+            margin: 0;
+            font-size: 11px;
+            color: #a0a6b5;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            .todo-body {
+                padding: 25px 22px 30px;
+            }
+
+            .todo-header h3 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <div class="card todo-card">
+
+            <!-- Header -->
+            <div class="card-header todo-header">
+
+                <div class="todo-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+
+                <h3>Todo List</h3>
+
+                <p>Stay organized. Get things done.</p>
+
+            </div>
+
+            <!-- Form -->
+            <div class="card-body todo-body">
+
+                <form action="" method="post">
+                    {% csrf_token %}
+
+                    <div class="form-group mb-0">
+
+                        <label for="userTask" class="task-label">
+                            Enter Your Task
+                        </label>
+
+                        <input
+                            type="text"
+                            name="new_task"
+                            placeholder="What needs to be done?"
+                            class="form-control task-input"
+                            id="userTask"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit" id="newTask" class="btn add-btn">
+                        <i class="fas fa-plus"></i>
+                        Add New Task
+                    </button>
+
+                </form>
+
+                <!-- Show Tasks Button -->
+                <a href="{% url 'taskshow' %}" class="show-tasks-btn">
+                    <i class="fas fa-list"></i>
+                    Show All Tasks
+                </a>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="card-footer todo-footer">
+                <p>© 2026 TaskManager. Organize your day, your way.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+
+</body>
+</html>

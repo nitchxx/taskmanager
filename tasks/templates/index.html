@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskManager</title>
+
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f7fc;
+            color: #1e293b;
+        }
+
+        /* Navbar */
+        .navbar {
+            padding: 20px 0;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            font-size: 25px;
+            font-weight: 700;
+            color: #4f46e5 !important;
+        }
+
+        .navbar-brand span {
+            color: #1e293b;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-left: 300px;
+            background: linear-gradient(135deg, #eef2ff, #f8faff, #e0e7ff);
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #4f46e5;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 20px;
+            color: #172554;
+        }
+
+        .hero-content h1 span {
+            color: #4f46e5;
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            color: #64748b;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        /* Button */
+        .start-btn {
+            display: inline-block;
+            background: #4f46e5;
+            color: white;
+            padding: 14px 35px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+        }
+
+        .start-btn:hover {
+            background: #3730a3;
+            color: white;
+            text-decoration: none;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 15px;
+            }
+
+            .navbar-brand {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                Task<span>Manager.</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+
+                <span class="hero-tag">YOUR PRODUCTIVITY PARTNER</span>
+
+                <h1>
+                    Manage Your Tasks.<br>
+                    <span>Achieve More.</span>
+                </h1>
+
+                <p>
+                    Welcome to TaskManager! Organize your work,
+                    manage your priorities, and stay productive.
+                    Everything you need to get things done, all in one place.
+                </p>
+
+                <a href="taskpage" class="start-btn">
+                    Get Started &nbsp; →
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="mb-0">© 2026 TaskManager. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
