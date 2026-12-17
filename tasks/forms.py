@@ -1,6 +1,18 @@
+
 from django import forms
 from .models import Task
-class TakAdding(forms.ModelForm):
+
+
+class TaskAdding(forms.ModelForm):
+
     class Meta:
         model = Task
-        fields = '__all__'
+        fields = ['new_task']
+
+        widgets = {
+            'new_task': forms.TextInput(attrs={
+                'class': 'form-control task-input',
+                'placeholder': 'What needs to be done?',
+                'required': True
+            })
+        }

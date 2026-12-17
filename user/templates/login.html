@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskManager - Login</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+        }
+
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 15px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,.2);
+        }
+
+        .login-header {
+            text-align: center;
+            padding: 40px 25px 15px;
+        }
+
+        .login-icon {
+            width: 65px;
+            height: 65px;
+            background: #eef0ff;
+            color: #5b5ce2;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto auto 18px;
+            font-size: 25px;
+        }
+
+        .login-header h3 {
+            font-weight: 700;
+            color: #252b42;
+        }
+
+        .login-header p {
+            font-size: 13px;
+            color: #9298a8;
+        }
+
+        .login-body {
+            padding: 25px 35px 35px;
+        }
+
+        .login-body label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .login-body input {
+            width: 100%;
+            height: 50px;
+            border: 1px solid #e1e5ef;
+            background: #f8f9fd;
+            padding: 12px 15px;
+            border-radius: 9px;
+        }
+
+        .login-body input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 52px;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .footer {
+            background: #f8f9fd;
+            padding: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: #9298a8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <div class="card login-card">
+
+        <div class="login-header">
+
+            <div class="login-icon">
+                <i class="fas fa-user-lock"></i>
+            </div>
+
+            <h3>Welcome Back!</h3>
+
+            <p>Login to continue managing your tasks.</p>
+
+        </div>
+
+        <div class="login-body">
+
+            {% for message in messages %}
+                <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% for field in form %}
+
+                    <div class="form-group">
+
+                        <label>{{ field.label }}</label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <small class="text-danger">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+                {% for error in form.non_field_errors %}
+                    <p class="text-danger small">{{ error }}</p>
+                {% endfor %}
+
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt mr-2"></i>
+                    Login to Account
+                </button>
+
+            </form>
+
+            <p class="text-center mt-4 small">
+                Don't have an account?
+                <a href="{% url 'signup_page' %}">Create Account</a>
+            </p>
+
+        </div>
+
+        <div class="footer">
+            © 2026 TaskManager. All rights reserved.
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
