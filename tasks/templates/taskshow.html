@@ -4,128 +4,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>TaskManager - My Tasks</title>
 
-    <!-- Bootstrap 4 -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
         body {
             font-family: 'Poppins', sans-serif;
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg,#667eea,#764ba2);
         }
 
-        /* Main Container */
         .main-container {
             min-height: 100vh;
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             padding: 40px 20px;
         }
 
-        /* Task Card */
         .task-card {
             width: 100%;
             max-width: 600px;
-            background: #ffffff;
             border: none;
             border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            background: white;
+            box-shadow: 0 20px 50px rgba(0,0,0,.2);
         }
 
-        /* Header */
         .task-header {
-            padding: 35px 30px 25px;
+            padding: 35px 25px 20px;
             text-align: center;
-            background: #ffffff;
-            border: none;
         }
 
         .task-icon {
             width: 65px;
             height: 65px;
+            border-radius: 18px;
             background: #eef0ff;
             color: #5b5ce2;
-            border-radius: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 27px;
-            margin: 0 auto 18px;
+            margin: auto auto 18px;
+            font-size: 26px;
         }
 
         .task-header h3 {
-            font-size: 26px;
             font-weight: 700;
             color: #252b42;
-            margin-bottom: 8px;
         }
 
         .task-header p {
             font-size: 13px;
             color: #9298a8;
-            margin-bottom: 0;
         }
 
-        /* Task List */
         .task-body {
             padding: 15px 35px 35px;
         }
 
         .task-item {
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            padding: 16px 18px;
+            padding: 15px;
             background: #f8f9fd;
             border: 1px solid #edf0f7;
             border-radius: 10px;
             margin-bottom: 12px;
-            transition: 0.3s;
-        }
-
-        .task-item:hover {
-            background: #f0f1ff;
-            border-color: #d9dcff;
-            transform: translateX(4px);
-        }
-
-        .task-number {
-            width: 35px;
-            height: 35px;
-            min-width: 35px;
-            background: #eef0ff;
-            color: #5b5ce2;
-            border-radius: 9px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            font-weight: 600;
-            margin-right: 15px;
         }
 
         .task-name {
             font-size: 14px;
-            font-weight: 500;
             color: #454b60;
             margin: 0;
             word-break: break-word;
         }
 
-        /* Empty State */
+        .delete-btn {
+            border: none;
+            background: #fff0f0;
+            color: #dc3545;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
         .empty-state {
             text-align: center;
             padding: 35px 15px;
@@ -134,102 +104,68 @@
 
         .empty-state i {
             font-size: 40px;
-            color: #c5c9d8;
             margin-bottom: 15px;
         }
 
-        .empty-state h5 {
-            font-size: 17px;
-            font-weight: 600;
-            color: #454b60;
-        }
-
-        .empty-state p {
-            font-size: 13px;
-        }
-
-        /* Back Button */
         .back-btn {
             display: block;
             text-align: center;
             margin-top: 25px;
             padding: 13px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg,#667eea,#764ba2);
             color: white;
             border-radius: 9px;
-            font-size: 14px;
-            font-weight: 600;
             text-decoration: none !important;
-            transition: 0.3s;
         }
 
         .back-btn:hover {
             color: white;
-            opacity: 0.9;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.2);
+            opacity: .9;
         }
 
-        .back-btn i {
-            margin-right: 8px;
-        }
-
-        /* Footer */
-        .task-footer {
+        .footer {
             background: #f8f9fd;
             padding: 15px;
             text-align: center;
-            border-top: 1px solid #f0f1f5;
-        }
-
-        .task-footer p {
-            margin: 0;
             font-size: 11px;
-            color: #a0a6b5;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 480px) {
-            .task-body {
-                padding: 15px 20px 25px;
-            }
-
-            .task-header h3 {
-                font-size: 23px;
-            }
+            color: #9298a8;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="main-container">
+<div class="main-container">
 
-        <div class="card task-card">
+    <div class="card task-card">
 
-            <!-- Header -->
-            <div class="card-header task-header">
+        <div class="task-header">
 
-                <div class="task-icon">
-                    <i class="fas fa-clipboard-list"></i>
-                </div>
-
-                <h3>My Tasks</h3>
-
-                <p>Here are all your tasks. Stay focused and productive.</p>
-
+            <div class="task-icon">
+                <i class="fas fa-clipboard-list"></i>
             </div>
 
-            <!-- Task List -->
-            <div class="card-body task-body">
+            <h3>My Tasks</h3>
 
-               {% for task in tasks %}
+            <p>Here are all your tasks. Stay focused and productive.</p>
 
-                    <div class="task-item">
+        </div>
 
-                        <div class="task-number">
-                            <i class="fas fa-check"></i>
-                        </div>
+        <div class="task-body">
+
+            {% for message in messages %}
+                <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+
+            {% for task in tasks %}
+
+                <div class="task-item">
+
+                    <div class="d-flex align-items-center">
+
+                        <span class="mr-3 text-primary">
+                            <i class="fas fa-check-circle"></i>
+                        </span>
 
                         <p class="task-name">
                             {{ task.new_task }}
@@ -237,32 +173,40 @@
 
                     </div>
 
-                {% empty %}
+                    <form method="POST" action="{% url 'delete_task' task.id %}">
+                        {% csrf_token %}
 
-                    <div class="empty-state">
-                        <i class="fas fa-clipboard"></i>
-                        <h5>No Tasks Available</h5>
-                        <p>You haven't added any tasks yet. Start by creating your first task!</p>
-                    </div>
+                        <button type="submit" class="delete-btn">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </form>
 
-                {% endfor %}
+                </div>
 
-                <!-- Back Button -->
-                <a href="{% url 'taskpage' %}" class="back-btn">
-                    <i class="fas fa-arrow-left"></i>
-                    Back to Add Tasks
-                </a>
+            {% empty %}
 
-            </div>
+                <div class="empty-state">
+                    <i class="fas fa-clipboard"></i>
+                    <h5>No Tasks Available</h5>
+                    <p>Start by creating your first task!</p>
+                </div>
 
-            <!-- Footer -->
-            <div class="card-footer task-footer">
-                <p>© 2026 TaskManager. Organize your day, your way.</p>
-            </div>
+            {% endfor %}
+
+            <a href="{% url 'taskpage' %}" class="back-btn">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Back to Add Tasks
+            </a>
 
         </div>
 
+        <div class="footer">
+            © 2026 TaskManager. Organize your day, your way.
+        </div>
+
     </div>
+
+</div>
 
 </body>
 </html>

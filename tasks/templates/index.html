@@ -4,57 +4,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskManager</title>
 
-    <!-- Bootstrap 4 CSS -->
+    <title>TaskManager - Home</title>
+
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
         }
 
         body {
             font-family: 'Poppins', sans-serif;
             background: #f4f7fc;
-            color: #1e293b;
         }
 
-        /* Navbar */
         .navbar {
-            padding: 20px 0;
+            padding: 18px 0;
             background: white;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 15px rgba(0,0,0,.05);
         }
 
         .navbar-brand {
             font-size: 25px;
             font-weight: 700;
-            color: #4f46e5 !important;
+            color: #5b5ce2 !important;
         }
 
-        .navbar-brand span {
-            color: #1e293b;
-        }
-
-        /* Hero Section */
-        .hero-section {
+        .hero {
             min-height: 85vh;
             display: flex;
             align-items: center;
-            justify-content: center;
             text-align: center;
-            padding-left: 300px;
-            background: linear-gradient(135deg, #eef2ff, #f8faff, #e0e7ff);
-        }
-
-        .hero-content {
-            max-width: 750px;
+            background: linear-gradient(135deg,#eef2ff,#f8faff,#e0e7ff);
+            padding: 60px 15px;
         }
 
         .hero-tag {
@@ -63,72 +48,54 @@
             color: #4f46e5;
             padding: 8px 18px;
             border-radius: 30px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 600;
             margin-bottom: 25px;
         }
 
-        .hero-content h1 {
+        h1 {
             font-size: 52px;
             font-weight: 800;
-            line-height: 1.25;
-            margin-bottom: 20px;
             color: #172554;
         }
 
-        .hero-content h1 span {
-            color: #4f46e5;
+        h1 span {
+            color: #5b5ce2;
         }
 
-        .hero-content p {
-            font-size: 17px;
+        .hero p {
             color: #64748b;
-            line-height: 1.8;
-            margin-bottom: 35px;
+            line-height: 1.9;
+            margin: 20px auto 30px;
+            max-width: 650px;
         }
 
-        /* Button */
-        .start-btn {
-            display: inline-block;
-            background: #4f46e5;
+        .main-btn {
+            background: linear-gradient(135deg,#667eea,#764ba2);
             color: white;
-            padding: 14px 35px;
-            border-radius: 8px;
-            font-size: 15px;
+            padding: 13px 30px;
+            border-radius: 9px;
             font-weight: 600;
-            text-decoration: none;
-            transition: 0.3s;
-            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+            text-decoration: none !important;
+            display: inline-block;
+            margin: 5px;
         }
 
-        .start-btn:hover {
-            background: #3730a3;
+        .main-btn:hover {
             color: white;
-            text-decoration: none;
-            transform: translateY(-3px);
+            opacity: .9;
         }
 
-        /* Footer */
         .footer {
             background: white;
-            text-align: center;
             padding: 20px;
+            text-align: center;
             color: #94a3b8;
-            font-size: 13px;
         }
 
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
-            .hero-content h1 {
+        @media(max-width:768px) {
+            h1 {
                 font-size: 36px;
-            }
-
-            .hero-content p {
-                font-size: 15px;
-            }
-
-            .navbar-brand {
-                font-size: 22px;
             }
         }
     </style>
@@ -136,45 +103,63 @@
 
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg">
-        <div class="container">
-            <a class="navbar-brand" href="#">
-                Task<span>Manager.</span>
+<nav class="navbar">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            TaskManager.
+        </a>
+
+        <div>
+            {% if user.is_authenticated %}
+                <span class="mr-3">Hi, {{ user.username }}</span>
+                <form action="{% url 'logout_page' %}" method="POST" class="d-inline">
+                    {% csrf_token %}
+                    <button class="btn btn-outline-danger btn-sm">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login_page' %}" class="btn btn-outline-primary btn-sm">Login</a>
+                <a href="{% url 'signup_page' %}" class="btn btn-primary btn-sm">Sign Up</a>
+            {% endif %}
+        </div>
+
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+
+        <span class="hero-tag">YOUR PRODUCTIVITY PARTNER</span>
+
+        <h1>
+            Manage Your Tasks.
+            <br>
+            <span>Achieve More.</span>
+        </h1>
+
+        <p>
+            Welcome to TaskManager! Organize your work,
+            manage your priorities, and stay productive.
+            Everything you need to get things done,
+            all in one place.
+        </p>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'taskpage' %}" class="main-btn">
+                Go to Dashboard →
             </a>
-        </div>
-    </nav>
+        {% else %}
+            <a href="{% url 'signup_page' %}" class="main-btn">
+                Get Started →
+            </a>
+        {% endif %}
 
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="container">
-            <div class="hero-content">
+    </div>
+</section>
 
-                <span class="hero-tag">YOUR PRODUCTIVITY PARTNER</span>
-
-                <h1>
-                    Manage Your Tasks.<br>
-                    <span>Achieve More.</span>
-                </h1>
-
-                <p>
-                    Welcome to TaskManager! Organize your work,
-                    manage your priorities, and stay productive.
-                    Everything you need to get things done, all in one place.
-                </p>
-
-                <a href="taskpage" class="start-btn">
-                    Get Started &nbsp; →
-                </a>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <p class="mb-0">© 2026 TaskManager. All rights reserved.</p>
-    </footer>
+<footer class="footer">
+    © 2026 TaskManager. All rights reserved.
+</footer>
 
 </body>
 </html>
